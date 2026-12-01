@@ -85,7 +85,7 @@ trunk build --release --public-url . --no-default-features    # static site in d
 
 Processing runs when you release a slider. "Processing…" is shown while it runs.
 
-## How it works (in one paragraph)
+## How it works
 
 All methods share one frame. The image is converted to **log space** (X-ray attenuation is exponential, so defects have the same contrast in dark and bright areas there). It is then **decomposed** into detail layers and a low-frequency layer. Detail layers get a **soft power-law gain**, which boosts faint details more than strong edges and so avoids halos. The low-frequency layer is **compressed** (S-curve, or HessHist for the Hessian method). Finally the image is **reconstructed** and stretched to 16 bits with a brightness gamma. The directional methods use a frequency-domain tight frame (Meyer windows whose squares sum to 1) and an **envelope-steered gain**: coefficients are judged by their neighbourhood, so the side lobes of strong edges aren't turned into echo contours. See [ALGORITHMS.md](ALGORITHMS.md).
 
@@ -119,8 +119,10 @@ pyramids/ wavelets/ hessian/   earlier single-method versions (reference only)
 - J.-L. Starck, F. Murtagh, E. Candès, D. Donoho, *Gray and color image contrast enhancement by the curvelet transform*, IEEE TIP, 2003
 - A. L. da Cunha, J. Zhou, M. N. Do, *The nonsubsampled contourlet transform*, IEEE TIP, 2006
 - S. Häuser, G. Steidl, *Fast Finite Shearlet Transform*, 2012
+- A. V. Bronnikov, G. Duifhuis, *Wavelet-based image enhancement in x-ray imaging and tomography*, Applied Optics 37(20), 4437, 1998, [doi:10.1364/AO.37.004437](https://doi.org/10.1364/AO.37.004437)
+- M. Liu, S. Mei, P. Liu, Y. Gasimov, C. Cattani, *A New X-ray Medical-Image-Enhancement Method Based on Multiscale Shannon–Cosine Wavelet*, Entropy 24(12), 1754, 2022, [doi:10.3390/e24121754](https://doi.org/10.3390/e24121754)
 
-The full list is in [ALGORITHMS.md](ALGORITHMS.md#references).
+More references are in [ALGORITHMS.md](ALGORITHMS.md#references).
 
 ## Status
 
