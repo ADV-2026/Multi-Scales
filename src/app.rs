@@ -356,7 +356,7 @@ impl MultiScaleApp {
             original_range: (0, u16::MAX),
             panes: [
                 Pane::new(Side::Left, Method::Original),
-                Pane::new(Side::Right, Method::Wavelets),
+                Pane::new(Side::Right, Method::Hessian),
             ],
             file_name: String::new(),
             view: ViewState::default(),
