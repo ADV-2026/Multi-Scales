@@ -85,7 +85,7 @@ trunk build --release --public-url . --no-default-features    # static site in d
 
 Processing runs when you release a slider. "Processing…" is shown while it runs.
 
-## How it works (in one paragraph)
+## How it works
 
 All methods share one frame. The image is converted to **log space** (X-ray attenuation is exponential, so defects have the same contrast in dark and bright areas there). It is then **decomposed** into detail layers and a low-frequency layer. Detail layers get a **soft power-law gain**, which boosts faint details more than strong edges and so avoids halos. The low-frequency layer is **compressed** (S-curve, or HessHist for the Hessian method). Finally the image is **reconstructed** and stretched to 16 bits with a brightness gamma. The directional methods use a frequency-domain tight frame (Meyer windows whose squares sum to 1) and an **envelope-steered gain**: coefficients are judged by their neighbourhood, so the side lobes of strong edges aren't turned into echo contours. See [ALGORITHMS.md](ALGORITHMS.md).
 
