@@ -43,10 +43,6 @@ Method is selector of four - No Filter (Original), Pyramids, Wavelets, Hessian
 Brightness, Contrast and Sharpness are common parameters
 Specific is method specific parameters (Pyramis levels or wavelet, etc
 
-## Example:
-
-![image-20261105202530094](assets/image-20261105202530094.png)
-
 ## Test Images
 
 In images\ Folder, start with images\DedMoroz.png 
