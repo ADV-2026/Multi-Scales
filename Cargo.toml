@@ -1,0 +1,48 @@
+[package]
+name = "multi-scales"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+eframe = { version = "0.37", default-features = false, features = [
+    "accesskit",
+    "clipboard",
+    "default_fonts",
+    "glow",
+    "x11",
+    "wayland",
+] }
+egui = "0.37"
+image = { version = "0.25", default-features = false, features = ["png", "tiff"] }
+dicom-object = "0.10"
+dicom-pixeldata = { version = "0.10", default-features = false }
+rfd = "0.17"
+log = "0.4"
+
+[features]
+# Desktop build: `cargo run --release`
+# Web build:     `trunk build --release --public-url . --no-default-features`
+default = ["dicom-codecs"]
+# Compressed DICOM transfer syntaxes (JPEG baseline/lossless, RLE).
+# Off for the web build; uncompressed DICOM always works.
+dicom-codecs = ["dicom-pixeldata/native"]
+
+# Native-only
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+env_logger = "0.11"
+
+# Web-only
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+wasm-bindgen-futures = "0.4"
+# `ahash` pulls in getrandom 0.3, which needs its JS backend in the browser
+# (since 0.3.4 the `wasm_js` feature alone is enough on wasm32-unknown-unknown).
+getrandom = { version = "0.3.4", features = ["wasm_js"] }
+web-sys = { version = "0.3", features = ["Window", "Document", "Element", "HtmlCanvasElement", "Performance"] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+
+# Image processing is far too slow unoptimized; keep deps optimized in dev builds.
+[profile.dev.package."*"]
+opt-level = 2
